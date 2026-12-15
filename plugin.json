@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dev-flow",
+  "version": "0.5.1",
+  "description": "A shared workflow for creating applications and changing existing code with AI agents.",
+  "author": {
+    "name": "Łukasz Grzejszczyk",
+    "url": "https://github.com/Grzejszczyk"
+  },
+  "repository": "https://github.com/Grzejszczyk/dev-flow-en",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "dev-flow",
+        "shortDescription": "Take a new app or change through to a verified PR",
+        "longDescription": "Skills for building apps, adopting the workflow, analyzing and planning changes, implementing features, debugging, reviewing code and preparing pull requests. Project instructions define local commands and permissions.",
+        "developerName": "Łukasz Grzejszczyk",
+        "category": "Productivity",
+        "websiteURL": "https://github.com/Grzejszczyk/dev-flow-en"
+      }
+    }
+  }
+}

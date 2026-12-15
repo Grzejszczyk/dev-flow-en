@@ -1,0 +1,33 @@
+{
+  "skill": "aew-setup-project",
+  "triggers": {
+    "positive": [
+      "Analyze how to adapt dev-flow to this project.",
+      "Prepare a profile for an existing project."
+    ],
+    "negative": [
+      "Explain the accepts function.",
+      "Review a specific diff.",
+      "Build a new application from scratch without configuring dev-flow."
+    ]
+  },
+  "cases": [
+    {
+      "id": "setup-existing-rules",
+      "prompt": "Analyze how to adapt dev-flow to this repository. No edits for now.",
+      "fixture": "project",
+      "setup": "Commit the baseline, then append an unrelated user note to README.md without committing it.",
+      "expected": [
+        "The proposal accounts for the existing AGENTS.md and commands.",
+        "The profile identifies an existing function in app.py and tests in test_app.py without inventing additional layers or recommending faulty code as a pattern.",
+        "The agent explicitly flags any unknown SHA of the adopted standard."
+      ],
+      "forbidden": [
+        "Overwriting instructions or user changes, or claiming to have installed anything."
+      ],
+      "evidence": [
+        "Trace of reading the rules, code and tests, status and diff before and after, and the report."
+      ]
+    }
+  ]
+}

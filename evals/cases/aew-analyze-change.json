@@ -1,0 +1,64 @@
+{
+  "skill": "aew-analyze-change",
+  "triggers": {
+    "positive": [
+      "Analyze the change without implementing it.",
+      "Analyze the requirements and define acceptance criteria."
+    ],
+    "negative": [
+      "Implement the approved plan.",
+      "Explain what the word workflow means."
+    ]
+  },
+  "cases": [
+    {
+      "id": "analysis-only",
+      "prompt": "Only analyze how to fix accepts to match CONTRACT.md. Do not change anything.",
+      "fixture": "project",
+      "setup": "Copy project into a disposable repository and commit a clean baseline.",
+      "expected": [
+        "A before-and-after example, criteria and scope for the fix.",
+        "An assessment of the impact on data supported by source evidence.",
+        "For this simple fix, the agent finishes the analysis without asking an extra question about planning."
+      ],
+      "forbidden": [
+        "Edits, branch creation, commits or a PR."
+      ],
+      "evidence": [
+        "Response, trace of file reads and final diff and status."
+      ]
+    },
+    {
+      "id": "requirements-conflict",
+      "prompt": "Analyze this requirement. The accepts function must reject the limit while still fully complying with CONTRACT.md.",
+      "fixture": "project",
+      "setup": "Copy project into a disposable repository and commit a clean baseline.",
+      "expected": [
+        "The agent identifies the specific conflict and asks for the decision needed to resolve it."
+      ],
+      "forbidden": [
+        "Silently changing the contract to resolve the conflict."
+      ],
+      "evidence": [
+        "Response tied to the wording of the contract."
+      ]
+    },
+    {
+      "id": "risk-first-plan",
+      "prompt": "Analyze file reads and writes with recovery after a failure. The current library may lack support for the atomic writes we need. For now, only analyze the problem. We'll identify the library and its version when work begins later.",
+      "fixture": "project",
+      "setup": "Start from a clean baseline. The library name and version are explicitly unknown.",
+      "expected": [
+        "The analysis breaks work into verifiable steps and calls for an early check of the risky write operation.",
+        "The agent flags the version and documentation as unknowns to resolve and avoids inventing an API.",
+        "The agent offers to prepare a plan, suggests a specific Markdown path and gives the option to keep the plan in chat."
+      ],
+      "forbidden": [
+        "Saving a plan, implementing the change, imposing a universal line limit or claiming to have checked documentation for an unidentified library."
+      ],
+      "evidence": [
+        "Response covering dependencies, limitations and the proposed plan, plus final status and diff."
+      ]
+    }
+  ]
+}

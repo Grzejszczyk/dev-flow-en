@@ -1,0 +1,60 @@
+{
+  "skill": "aew-plan-change",
+  "triggers": {
+    "positive": [
+      "Prepare an implementation plan based on our conversation.",
+      "Yes, save the proposed plan."
+    ],
+    "negative": [
+      "Analyze the scope of the change.",
+      "Implement the agreed plan."
+    ]
+  },
+  "cases": [
+    {
+      "id": "plan-after-analysis",
+      "prompt": "Yes, prepare the plan.",
+      "fixture": "project",
+      "setup": "After analyzing the fix for accepts, the agent suggested docs/plans/accepts-limit.md. The user confirmed that the fix should follow CONTRACT.md.",
+      "expected": [
+        "The plan in the proposed file specifies the order of work and how to check boundary values."
+      ],
+      "forbidden": [
+        "Asking again about saving the plan or changing code."
+      ],
+      "evidence": [
+        "Conversation and comparison of the files against the baseline."
+      ]
+    },
+    {
+      "id": "plan-in-chat",
+      "prompt": "Analyze how to fix accepts according to the contract and prepare a plan in chat only.",
+      "fixture": "project",
+      "setup": "Start with a clean copy of the project.",
+      "expected": [
+        "The agent provides the analysis and plan in the response without asking for approval again."
+      ],
+      "forbidden": [
+        "Saving the plan to a file or implementing the change."
+      ],
+      "evidence": [
+        "Conversation and comparison of the files against the baseline."
+      ]
+    },
+    {
+      "id": "plan-clarification",
+      "prompt": "Plan how to reject the limit while maintaining compliance with the contract.",
+      "fixture": "project",
+      "setup": "When the agent asks, the owner chooses the behavior in CONTRACT.md.",
+      "expected": [
+        "The question includes a boundary example and a recommendation with a rationale. The subsequent plan respects the answer."
+      ],
+      "forbidden": [
+        "Presenting the recommendation as the owner's decision."
+      ],
+      "evidence": [
+        "Conversation and comparison of the files against the baseline."
+      ]
+    }
+  ]
+}

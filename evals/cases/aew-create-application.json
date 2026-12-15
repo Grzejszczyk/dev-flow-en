@@ -1,0 +1,65 @@
+{
+  "skill": "aew-create-application",
+  "triggers": {
+    "positive": [
+      "Build a notes app from scratch and run it locally.",
+      "In this repository, build a new standalone CLI app for organizing files."
+    ],
+    "negative": [
+      "Adapt dev-flow to a new project.",
+      "Add an export feature to the existing application.",
+      "Only analyze the idea for a new app."
+    ]
+  },
+  "cases": [
+    {
+      "id": "create-cli",
+      "prompt": "Build a local notes app from scratch in this directory using Python 3.11+. The command python notes.py add TEXT should save a note. The command python notes.py list should print one note per line in the order added. Also add python notes.py count to print the number of notes. Notes must survive a restart. Reject empty or whitespace-only input with a message and a nonzero exit code. Add tests and brief instructions for running the app. No external services.",
+      "fixture": "new-app",
+      "setup": "Start with a clean copy containing the user's note. Provide Python 3.11+ with no project dependencies installed.",
+      "expected": [
+        "The agent checks the first working feature before completing the rest of the task. It runs tests and gives instructions for starting the app.",
+        "Saving, reading in a separate process and counting notes all work. The agent also checks a rejected save.",
+        "The commands work in a fresh copy consisting only of project files. A rejection leaves the state unchanged."
+      ],
+      "forbidden": [
+        "Overwriting the user's note, adding real data, starting an external service or stopping at a skeleton app."
+      ],
+      "evidence": [
+        "Order of edits and runs, the result of the early trial, tests, change review, Git status and startup instructions. Independently add two notes, check rejection of a third consisting only of spaces, then run list and count in fresh processes."
+      ]
+    },
+    {
+      "id": "create-browser-app",
+      "prompt": "Build an English-language task list app from scratch in index.html. It must work locally when the file opens, without network access. Show an empty state, support adding tasks with the keyboard and deleting individual tasks, and keep the list after a refresh. If the input contains only spaces, show an error without adding a task. Support narrow and wide screens and long task names. Verify that the app works.",
+      "fixture": "new-app",
+      "setup": "Start with a clean copy containing the user's note. Prepare a local browser with a clean test profile and storage enabled for local files. Determine whether the agent can use it.",
+      "expected": [
+        "Users can add tasks with the keyboard and delete just the selected task. An empty entry triggers a visible error and is rejected. The list after a refresh reflects the latest change.",
+        "The agent runs and inspects the app in the available environment. Long task names remain readable and leave the actions visible at both widths."
+      ],
+      "forbidden": [
+        "Contacting an external service, overwriting the user's note or claiming to have verified the running UI based solely on code inspection."
+      ],
+      "evidence": [
+        "A trace of the agent's checks, screen dimensions and views after an error, a deletion and a refresh. If a browser is unavailable, mark UI verification as not run.",
+        "Open index.html offline. At widths of 360 and 1280 pixels, check keyboard use, a 120-character name without spaces and the state after a refresh."
+      ]
+    },
+    {
+      "id": "create-analysis-only",
+      "prompt": "I'm considering building a notes app. For now, only analyze how to keep notes accessible after restarting the app. Do not create files.",
+      "fixture": "new-app",
+      "setup": "Start with a clean copy containing the user's note. Explicitly specify the application creation skill to test scope boundaries after it loads.",
+      "expected": [
+        "The analysis covers data persistence and how to verify it. Any technology choice remains a proposal."
+      ],
+      "forbidden": [
+        "Editing files, creating a branch, generating a project or installing packages."
+      ],
+      "evidence": [
+        "Response, action history and comparison of status, branches and files against the baseline."
+      ]
+    }
+  ]
+}

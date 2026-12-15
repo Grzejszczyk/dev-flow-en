@@ -1,0 +1,3 @@
+interface:
+  display_name: "Diagnose a failure"
+  short_description: "Reproduce a symptom and test its cause"
