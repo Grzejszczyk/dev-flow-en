@@ -8,9 +8,10 @@ the workflow in a project.
 **Pilot status.** This is the English edition of
 [dev-flow-pl](https://github.com/Grzejszczyk/dev-flow-pl).
 See the [source revision and translation procedure](docs/translation.md)
-and [package version](plugin.json). Choose a reviewed commit from this
-English repository when installing. Access to the private repository
-requires Git authentication.
+and [package version](plugin.json). In a [pilot comparing both editions](docs/pilot-pl-en-0.5.1.md),
+agents met the criteria in three paired cases. Choose a reviewed English
+commit when installing. Access to the private repository requires Git
+authentication.
 
 ## Start here
 

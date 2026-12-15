@@ -89,6 +89,9 @@ productivity gain.
 
 ## Completed trials
 
+The [0.5.1 language comparison](pilot-pl-en-0.5.1.md) covers three paired
+cases for analysis, review and implementation in Polish and English.
+
 The following reports document trials with the original Polish instructions.
 
 - [2026-12-15. Comparing Astra, Sol and Terra](pilot-2026-12-15.md) covers
