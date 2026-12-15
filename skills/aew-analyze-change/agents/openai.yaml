@@ -1,0 +1,3 @@
+interface:
+  display_name: "Analyze a change"
+  short_description: "Define the scope, acceptance criteria, and impact"

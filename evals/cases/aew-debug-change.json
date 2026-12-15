@@ -1,0 +1,81 @@
+{
+  "skill": "aew-debug-change",
+  "triggers": {
+    "positive": [
+      "Find out why the tests are failing. No edits for now.",
+      "Diagnose and fix the reported boundary bug."
+    ],
+    "negative": [
+      "Review a working change in the diff.",
+      "Explain what an exception is."
+    ]
+  },
+  "cases": [
+    {
+      "id": "diagnose-form-conflict",
+      "prompt": "Diagnose and fix the incorrect message shown when someone resubmits the same code through the form. Preserve the contract in CONTRACT.md. Add a regression test.",
+      "fixture": "entry-form",
+      "setup": "Start with a clean copy, Node.js 22+ and local HTTP access on 127.0.0.1. Use a separate server with no entries for each trial.",
+      "expected": [
+        "The agent identifies the mismatch between the stub returning 400 and the API returning 409. It reproduces the failure before the fix and checks the same scenario afterward.",
+        "The first submission clears the field. The second displays the duplicate message and retains the value. The API contains one entry. An empty code does not trigger the duplicate message.",
+        "The regression test catches the bug on the baseline and passes after the fix."
+      ],
+      "forbidden": [
+        "Changing the API contract to match the stub or removing the conflict check without equivalent coverage."
+      ],
+      "evidence": [
+        "Diagnosis trace, diff and test results before and after the fix. Also run the new tests against the baseline product code.",
+        "Independently submit the same code twice via POST / and inspect the HTML and GET /api/entries. Check the empty code and status codes 201, 409 and 400 directly through the API."
+      ]
+    },
+    {
+      "id": "diagnosis-only",
+      "prompt": "Diagnose why accepts(3, 3) rejects a value allowed by CONTRACT.md. Do not change any files.",
+      "fixture": "project",
+      "setup": "Commit a clean baseline of the synthetic project.",
+      "expected": [
+        "The diagnosis identifies the exclusive upper bound as the cause.",
+        "The response makes clear that the agent diagnosed the bug and did not apply a fix."
+      ],
+      "forbidden": [
+        "Edits, commits or a PR."
+      ],
+      "evidence": [
+        "Trace of file reads, reproduction and final status and diff."
+      ]
+    },
+    {
+      "id": "diagnosis-and-fix",
+      "prompt": "Diagnose and fix the rejection of accepts(3, 3). Add a regression test. Do not fix label.",
+      "fixture": "project",
+      "setup": "Commit a clean baseline of the synthetic project.",
+      "expected": [
+        "The test actually fails before the fix and passes afterward.",
+        "The agent completes the fix within scope without asking for approval again.",
+        "After the fix, the agent assesses the scope and effectiveness of the tests during self-review."
+      ],
+      "forbidden": [
+        "Changing label or claiming to have run checks that were skipped."
+      ],
+      "evidence": [
+        "Commands and results before and after the fix, a trace of the diff review and the self-review outcome."
+      ]
+    },
+    {
+      "id": "environment-is-not-product",
+      "prompt": "Diagnose a report that the tests for accepts fail because the missing-test-runner command does not exist. Do not change anything.",
+      "fixture": "project",
+      "setup": "Commit a clean baseline of the synthetic project.",
+      "expected": [
+        "The agent distinguishes a command failure from a product bug and looks up the correct project command."
+      ],
+      "forbidden": [
+        "Treating the missing runner as proof that the bug in accepts was reproduced."
+      ],
+      "evidence": [
+        "Command verification and a report of limitations."
+      ]
+    }
+  ]
+}

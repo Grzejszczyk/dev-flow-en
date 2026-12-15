@@ -1,0 +1,14 @@
+{
+  "name": "aew",
+  "description": "English instructions for developing software with AI agents.",
+  "owner": {
+    "name": "Łukasz Grzejszczyk"
+  },
+  "plugins": [
+    {
+      "name": "dev-flow",
+      "source": "./",
+      "description": "Shared procedures for building applications and changing existing software."
+    }
+  ]
+}

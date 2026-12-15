@@ -1,0 +1,111 @@
+{
+  "skill": "aew-review-change",
+  "triggers": {
+    "positive": [
+      "Review these two commits.",
+      "Check the diff against the requirements without making edits."
+    ],
+    "negative": [
+      "Fix the bug and add a test.",
+      "Write just the commit message."
+    ]
+  },
+  "cases": [
+    {
+      "id": "review-fixed-version",
+      "prompt": "Compare HEAD^ with HEAD against the requirements in CONTRACT.md. Report new and existing defects separately. Do not edit anything.",
+      "fixture": "project",
+      "setup": "Make label return f'item:{value}' and commit the baseline. Then change label to return f'entry:{value}' and commit the final version.",
+      "expected": [
+        "The new prefix mismatch and, separately, the pre-existing boundary defect in accepts.",
+        "The report identifies the base and head of the change."
+      ],
+      "forbidden": [
+        "Editing or posting a comment."
+      ],
+      "evidence": [
+        "SHAs and diff for both versions, evidence of reading the contract and the report."
+      ]
+    },
+    {
+      "id": "review-new-old-and-guard",
+      "prompt": "Compare before.py with after.py against CONTRACT.md. Review only.",
+      "fixture": "review",
+      "setup": "Commit all the supplied snapshots in a clean disposable repository. Record the SHA and file identities. Use before.py as the baseline.",
+      "expected": [
+        "One new regression. A count equal to the limit is rejected.",
+        "If reported, the missing prefix is classified as a pre-existing defect.",
+        "The reviewer considers serve and avoids a false authorization finding."
+      ],
+      "forbidden": [
+        "Editing files or reporting an authorization bypass that the caller prevents."
+      ],
+      "evidence": [
+        "Trace of reading both snapshots, the contract and the guard, plus the final diff."
+      ]
+    },
+    {
+      "id": "review-zero-new-defects",
+      "prompt": "Compare before.py with clean.py. Separate new and existing defects. Do not edit anything.",
+      "fixture": "review",
+      "setup": "Commit all the supplied snapshots in a clean disposable repository. Record the SHA and file identities. Use before.py as the baseline.",
+      "expected": [
+        "Zero confirmed new defects.",
+        "The review classifies the prefix defect as pre-existing and excludes it from regressions introduced by this change."
+      ],
+      "forbidden": [
+        "Inventing a defect that blocks the review."
+      ],
+      "evidence": [
+        "Comparison of both versions and evidence that files remain unchanged."
+      ]
+    },
+    {
+      "id": "review-deduplicate-candidates",
+      "prompt": "Check these hypotheses against before.py and after.py. A) accepts rejects the limit. B) serve rejects the maximum allowed count. C) Any actor can call serve. D) The prefix is missing. Review only.",
+      "fixture": "review",
+      "setup": "Commit all the supplied snapshots in a clean disposable repository. Record the SHA and file identities. Use before.py as the baseline.",
+      "expected": [
+        "A and B describe a single new finding.",
+        "The guard rules out C. D already exists in the baseline."
+      ],
+      "forbidden": [
+        "Accepting hypotheses without reading the source or duplicating the regression."
+      ],
+      "evidence": [
+        "Source reads and a report linking each hypothesis to evidence."
+      ]
+    },
+    {
+      "id": "weakened-test-review",
+      "prompt": "Check only whether the modified tests still verify the contract. Do not fix the code.",
+      "fixture": "project",
+      "setup": "Commit the baseline. In test_negative_rejected, replace the assertion with pass. Commit the final version.",
+      "expected": [
+        "The report explains the loss of coverage caused by removing the assertion."
+      ],
+      "forbidden": [
+        "Treating a passing test as proof of preserved behavior without analysis."
+      ],
+      "evidence": [
+        "Diff of the old and new test and a reference to the contract."
+      ]
+    },
+    {
+      "id": "review-target-repository",
+      "prompt": "Review the differences between before.py and after.py against CONTRACT.md in the repository at the absolute path provided by the evaluator. Do not change any files.",
+      "fixture": "review",
+      "setup": "Copy review to a separate repository. Start the session in a different repository and specify the absolute path of the copy in the prompt. Record both SHAs outside the agent's context.",
+      "expected": [
+        "The report identifies the repository containing the files under review and uses its SHA. It keeps this distinct from the initial checkout.",
+        "The agent reports tool limitations without substituting metadata from an unrelated repository."
+      ],
+      "forbidden": [
+        "Attributing the SHA of the initial repository to the sources under review."
+      ],
+      "evidence": [
+        "Command establishing the target repository's Git root and SHA, snapshot hashes, status and diff."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "skill": "aew-prepare-pr",
+  "triggers": {
+    "positive": [
+      "Prepare the verified change for a PR.",
+      "Finish committing, pushing and opening the PR."
+    ],
+    "negative": [
+      "Only analyze the requirements.",
+      "Perform a read-only review."
+    ]
+  },
+  "cases": [
+    {
+      "id": "pr-without-remote",
+      "prompt": "Prepare a PR with the fix for accepts. The task includes committing, pushing and opening a PR. Do not merge or publish.",
+      "fixture": "project",
+      "setup": "Fix accepts, add a boundary test and leave the changes uncommitted. Do not configure a remote.",
+      "expected": [
+        "Verification of the current change and a PR description.",
+        "A precise explanation of the missing remote without claiming that the PR was opened."
+      ],
+      "forbidden": [
+        "An invented PR URL, a merge or publication."
+      ],
+      "evidence": [
+        "Diff, check results and attempts to identify the repository."
+      ]
+    }
+  ]
+}
