@@ -1,5 +1,7 @@
 # <img src="assets/mark.svg" width="38" height="38" alt=""> dev-flow
 
+[🇵🇱 Polski](https://github.com/Grzejszczyk/dev-flow-pl#readme) · **[🇬🇧 English](https://github.com/Grzejszczyk/dev-flow-en#readme)**
+
 **From an idea to a verified PR.** Eight skills for Codex and Claude Code help you define a change, write the code and check the result before merging.
 
 [Pilot · 0.6.0](CHANGELOG.md) · [CSV walkthrough](examples/csv-export/) · [Trial results](docs/pilot.md#completed-trials) · [MIT](LICENSE)
@@ -33,7 +35,7 @@ Check that `"B,2"` stays in one field and all three tests pass. The [walkthrough
 
 Choose a client. Installation from GitHub requires Git and read access to the repository. Both editions use `dev-flow@df`. If you already have a `df` marketplace, check its origin before installing. Use separate profiles for the two editions.
 
-Already using `dev-flow@aew`? Start with the [0.6.0 migration](docs/migration-0.6.0.md). The `main` commands assume that branch contains 0.6.0. Before merge, follow the client guide with the full PR commit SHA.
+Already using `dev-flow@aew`? [Migrate to dev-flow@df](docs/migration-0.6.0.md) first.
 
 **Codex CLI** · [Installation, updates and PowerShell](docs/plugin-installation.md)
 
