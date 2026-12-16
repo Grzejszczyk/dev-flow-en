@@ -7,6 +7,8 @@ Both repositories use the `df` marketplace and `df-*` skill names in `0.6.0`. Th
 - PL · `e6503b75b735a22c5ef9a77ad0d2ec8dfa6ad152`
 - EN · `b8caaf3e6e016e9c917a9b51ddc27fd81ce62ac2`
 
+The [installation report](installation-checks.md) lists the paired 0.6.0 revisions tested before merge.
+
 ## Baseline for the 0.5.1 trials
 
 | Item | Value |

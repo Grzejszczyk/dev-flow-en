@@ -2,7 +2,24 @@
 
 ## Verifying 0.6.0
 
-Check both a fresh installation and the [migration from 0.5.1](migration-0.6.0.md) in separate Codex and Claude Code profiles for each language. Confirm the version, eight `dev-flow:df-*` names and skill files after refresh.
+On December 16, 2026, we tested Codex CLI 0.178.0-alpha.5 and Claude Code 2.1.349 on Windows. We used eight separate profiles, one per combination of language, client and installation path. We fetched 0.5.1 from `main` and pinned 0.6.0 to the full GitHub commit SHA before merge.
+
+| Language | Starting revision for 0.5.1 | Tested revision for 0.6.0 |
+| --- | --- | --- |
+| PL | `e6503b75b735a22c5ef9a77ad0d2ec8dfa6ad152` | `f615a09ac9accd606033621290cdd24581d0598d` |
+| EN | `b8caaf3e6e016e9c917a9b51ddc27fd81ce62ac2` | `ebb34cae1750131043cabded7263cc04dd2e6174` |
+
+| Trial | Codex PL | Codex EN | Claude Code PL | Claude Code EN |
+| --- | --- | --- | --- | --- |
+| Fresh installation of `dev-flow@df` | 8/8 | 8/8 | 8/8 | 8/8 |
+| [Migration from 0.5.1](migration-0.6.0.md) | 8/8 | 8/8 | 8/8 | 8/8 |
+| Rollback to `dev-flow@aew` after migration | 8/8 | 8/8 | 8/8 | 8/8 |
+
+The counts show skills discovered under the expected names. We called `skills/list` with `forceReload` in a new Codex process. In Claude Code we checked `plugin list` and `plugin details dev-flow`. In each profile we verified the active version, source and SHA-256 hashes of all 19 skill files after normalizing line endings.
+
+After refreshing all eight installations, the version remained `0.6.0` and names still matched `dev-flow:df-*`. Migrated profiles had no active `aew` marketplace. We then restored the earlier SHA in those four profiles and confirmed `0.5.1`, eight `dev-flow:aew-*` names and all files.
+
+Comparison to the starting revision confirmed that the identifiers changed while the procedures and 30 cases stayed intact. The installation trial does not measure model selection of a skill. Verify the resulting `main` commits separately after merge.
 
 ## Historical results for 0.5.1
 
