@@ -171,6 +171,15 @@ def plugin_errors(root: Path) -> list[str]:
     for entry in ("mcp.json", ".mcp.json", ".app.json", "hooks", ".codex-plugin"):
         if (root / entry).exists():
             errors.append(f"{entry}: unexpected component in skills-only portable package")
+    claude = json_object(root / ".claude-plugin" / "marketplace.json", errors)
+    plugins = claude.get("plugins")
+    if claude.get("name") != "aew" or not isinstance(plugins, list) or len(plugins) != 1:
+        errors.append("Claude marketplace: expected one plugin in aew")
+    elif not isinstance(plugins[0], dict) or any(
+        plugins[0].get(key) != expected
+        for key, expected in (("name", name), ("version", version), ("source", "./"))
+    ):
+        errors.append("Claude marketplace: plugin identity, version or path mismatch")
     catalog = json_object(root / ".agents" / "plugins" / "marketplace.json", errors)
     if catalog.get("name") != "aew":
         errors.append("marketplace.json: expected marketplace aew")

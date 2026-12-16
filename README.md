@@ -1,227 +1,92 @@
-# dev-flow-en
+# <img src="assets/mark.svg" width="38" height="38" alt=""> dev-flow
 
-A shared workflow for working with AI coding agents, from agreeing on the
-goal to checking a change after deployment. The package provides eight
-skills for Codex and Claude Code. You can try a single skill before adopting
-the workflow in a project.
+**From an idea to a verified PR.** Eight skills for Codex and Claude Code help you define a change, write the code and check the result before merging.
 
-**Pilot status.** This is the English edition of
-[dev-flow-pl](https://github.com/Grzejszczyk/dev-flow-pl).
-See the [source revision and translation procedure](docs/translation.md)
-and [package version](plugin.json). In a [pilot comparing both editions](docs/pilot-pl-en-0.5.1.md),
-agents met the criteria in three paired cases. Choose a reviewed English
-commit when installing. Access to the private repository requires Git
-authentication.
+[Pilot · 0.5.1](CHANGELOG.md) · [CSV walkthrough](examples/csv-export/) · [Trial results](docs/pilot.md#completed-trials) · [MIT](LICENSE)
 
-## Start here
+## Why dev-flow?
 
-1. Install for [Codex](#install-and-update-in-powershell) or
-   [Claude Code](#install-in-claude-code). Both use the same [skills](#skills).
-2. Try a task with a clear boundary, such as a request to analyze a change
-   without editing files. Use the [pilot scenarios](docs/pilot.md) to compare
-   a small fix, a feature with tests and a change involving a migration.
-   Judge the results against the [verification guide](docs/verification.md).
-3. To [adopt the workflow](docs/adoption.md), record the full English
-   commit SHA and your repository rules in a
-   [project profile](templates/project-profile.md). Check the
-   [workflow](docs/workflow.md) and [permissions](docs/authorization.md).
-   Adoption is optional.
+You ask an agent to fix a bug. How do you know the fix works? The debugging skill guides the agent through reproducing the failure, finding the cause and rerunning the same check after the fix. If you ask for a diagnosis only, the agent should leave the code untouched.
 
-Both language editions use `dev-flow@aew` and the `aew-` skill prefix.
-If you already use `aew`, check its origin before making changes.
-Use [the source switch procedure](docs/plugin-installation.md#switching-marketplace-sources)
-for Codex. Use one language per marketplace configuration.
-
-## Skills
-
-| Skill | When to use it |
-| --- | --- |
-| [aew-create-application](skills/aew-create-application/SKILL.md) | Build and run a new app, including one in an existing repository. |
-| [aew-setup-project](skills/aew-setup-project/SKILL.md) | Prepare or carry out an approved adaptation of the workflow. |
-| [aew-analyze-change](skills/aew-analyze-change/SKILL.md) | Analyze a proposed change before implementation. |
-| [aew-plan-change](skills/aew-plan-change/SKILL.md) | Turn decisions from the conversation into a plan in the repository or in chat. |
-| [aew-implement-change](skills/aew-implement-change/SKILL.md) | Implement a feature, fix a bug or refactor with behavior checks. |
-| [aew-debug-change](skills/aew-debug-change/SKILL.md) | Diagnose a problem and fix it only if requested. |
-| [aew-review-change](skills/aew-review-change/SKILL.md) | Review a specific diff against the requirements. |
-| [aew-prepare-pr](skills/aew-prepare-pr/SKILL.md) | Verify a change for review and open a PR within the authorized scope. |
-
-For example, use `aew-create-application` to start a notes app and
-`aew-implement-change` to add an export feature to an existing one.
-A request for analysis or planning alone gives no permission to build the app.
-
-## Install in Claude Code
-
-In a Claude Code session (2.1.275 or later), enter the following command
-once the English package is on `main`.
-
-```text
-/plugin install dev-flow --marketplace Grzejszczyk/dev-flow-en
+```mermaid
+flowchart LR
+    A[Goal] --> B[Analysis] --> C[Code] --> D[Tests] --> E[Review] --> F[PR]
+    E -->|Fixes| C
 ```
 
-The [Claude Code guide](docs/claude-code.md) covers GitHub installation,
-pinning a revision, discovering the skills and using project rules from
-`AGENTS.md`.
+Start with any one skill. For a larger change, add a plan. After deployment, verify the running version. [Your approvals and project rules](docs/authorization.md) determine which actions are in scope.
 
-## Install and update in PowerShell
+## Quick start
 
-For Codex, you need Git, access to this repository and a Codex CLI with
-plugin support. Check the commands in your terminal.
+### Without installation
 
-```powershell
-codex --version
-codex plugin add --help
+Clone the repository and run these two commands from its root with Python 3.11 or later.
+
+```sh
+python examples/csv-export/export_codes.py
+python -B -m unittest discover -s examples/csv-export -v
 ```
 
-If PowerShell cannot find `codex`, see [troubleshooting](#powershell-cannot-find-codex).
+Check that `"B,2"` stays in one field and all three tests pass. The [walkthrough from request to PR](examples/csv-export/) includes prompts, acceptance criteria and a review of the solution.
 
-### First installation
+### With an agent
 
-Use these commands once `main` contains the plugin. For a PR build or a
-repeatable installation, [pin the full English commit SHA](docs/plugin-installation.md#installing-from-github)
-instead. The `main` branch changes as PRs merge. A pinned installation
-stays on its selected revision.
+Choose a client. Installation from GitHub requires Git and read access to the repository. Both editions use `dev-flow@aew`. If you already have an `aew` marketplace, check its origin before installing. Use separate profiles for the two editions.
 
-```powershell
+**Codex CLI** · [Installation, updates and PowerShell](docs/plugin-installation.md)
+
+```sh
 codex plugin marketplace add Grzejszczyk/dev-flow-en --ref main
 codex plugin add dev-flow@aew
 codex plugin list --marketplace aew --json
 ```
 
-Start a fresh session and try this prompt in a project you can inspect.
+**Claude Code** · [Installation and project rules](docs/claude-code.md)
 
-> Use $dev-flow:aew-analyze-change to analyze the proposed change.
-> Describe what would change and how to verify it. Leave all files untouched.
-
-### Update an existing English installation
-
-The following procedure reinstalls the plugin and can move a pinned
-installation to `main`. Check the installed plugin and source first.
-
-```powershell
-codex plugin marketplace list --json
-codex plugin list --marketplace aew --json
+```sh
+claude plugin marketplace add Grzejszczyk/dev-flow-en
+claude plugin install dev-flow@aew
+claude plugin details dev-flow
 ```
 
-Confirm that `aew` points to this English repository and contains only this
-plugin. Record the previous URL and full SHA for recovery. Check access to
-the new revision and both manifests before removing the old source.
+Start a new session in the [sample registry](evals/fixtures/entries/) and try a prompt without naming a skill.
 
-```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    function Invoke-CodexStep {
-        codex @args
-        if ($LASTEXITCODE -ne 0) {
-            throw "Command 'codex $args' returned exit code $LASTEXITCODE."
-        }
-    }
+> Analyze adding CSV export. Give acceptance criteria for commas and quotes. Leave all files untouched for now.
 
-    Invoke-CodexStep plugin remove dev-flow@aew
-    Invoke-CodexStep plugin marketplace remove aew
-    Invoke-CodexStep plugin marketplace add Grzejszczyk/dev-flow-en --ref main
-    Invoke-CodexStep plugin add dev-flow@aew
-    Invoke-CodexStep plugin list --marketplace aew --json
-}
-```
+Look for analysis and an unchanged working tree. To select the skill explicitly, prefix the request with `$dev-flow:aew-analyze-change` in Codex or `/dev-flow:aew-analyze-change` in Claude Code.
 
-The block stops on error. Inspect both lists again before resuming.
-Verify the version against the [manifest](plugin.json), along with
-`installed: true` and `enabled: true`. Start a new chat. If you still
-see outdated skills, restart the app. For pinned updates and recovery,
-see the [installation guide](docs/plugin-installation.md).
+## Skills
 
-### PowerShell cannot find Codex
-
-The app may have access to the CLI even when your terminal cannot find it
-on `PATH`. This example looks in common installation directories, picks the
-most recently modified copy and sets an alias for the current session.
-
-```powershell
-$codexPaths = @(
-    "$env:LOCALAPPDATA\Programs\OpenAI\Codex\bin\codex.exe"
-    "$env:LOCALAPPDATA\OpenAI\Codex\bin\*\codex.exe"
-)
-
-$codexExe = Get-ChildItem -Path $codexPaths -File -ErrorAction SilentlyContinue |
-    Sort-Object LastWriteTime -Descending |
-    Select-Object -First 1
-
-if ($null -eq $codexExe) {
-    throw 'Cannot find codex.exe. Install the CLI or specify its full path.'
-}
-
-Set-Alias -Name codex -Value $codexExe.FullName
-codex --version
-```
-
-If your copy lives elsewhere, substitute its actual path in this example.
-
-```powershell
-Set-Alias -Name codex -Value 'C:\path\to\codex.exe'
-```
-
-The alias expires when you close the terminal and leaves `PATH` unchanged.
-If you need to install the CLI, follow the
-[official CLI instructions](https://learn.chatgpt.com/docs/cli)
-and open a new PowerShell window.
-
-## Repository layout
-
-| Path | Purpose |
+| Task | Skill |
 | --- | --- |
-| [AGENTS.md](AGENTS.md) | Rules for contributing to this repository. |
-| [docs/](docs/) | Workflow, authorization, adoption, verification and pilot reports. |
-| [templates/](templates/) | Starting points for project and task documents. |
-| [skills/](skills/) | Self-contained agent instructions with Codex UI metadata. |
-| [plugin.json](plugin.json) | Package identity, version and description. |
-| [Codex marketplace](.agents/plugins/marketplace.json) and [Claude marketplace](.claude-plugin/marketplace.json) | Catalogs pointing to this package. |
-| [scripts/validate.py](scripts/validate.py) | Local checks for files, skills, package metadata and links. |
+| Build and run a new app | [aew-create-application](skills/aew-create-application/SKILL.md) |
+| Adapt the workflow to a project | [aew-setup-project](skills/aew-setup-project/SKILL.md) |
+| Define scope, risks and acceptance criteria | [aew-analyze-change](skills/aew-analyze-change/SKILL.md) |
+| Plan the work in the repository or in chat | [aew-plan-change](skills/aew-plan-change/SKILL.md) |
+| Implement a feature, fix a bug or refactor | [aew-implement-change](skills/aew-implement-change/SKILL.md) |
+| Reproduce a problem and isolate its cause | [aew-debug-change](skills/aew-debug-change/SKILL.md) |
+| Review a specific change for regressions | [aew-review-change](skills/aew-review-change/SKILL.md) |
+| Verify the change and prepare a pull request | [aew-prepare-pr](skills/aew-prepare-pr/SKILL.md) |
 
-Cloning the repository leaves your installed skills unchanged. Both clients
-use the procedures in `skills/`. The [historical installation report](docs/plugin-verification.md)
-covers an earlier package and repository.
+## What did the trials show?
 
-## Design principles
+In the [Polish migration pilot](docs/pilot-2026-12-15.md), every solution passed its own tests. A separate data comparison uncovered precision loss. **3 of 6** solutions preserved full precision before the instructions changed, **6 of 6** afterward. The sample was too small to attribute the difference solely to the instruction.
 
-- Define completion through acceptance criteria and verification evidence.
-- Match the process to risk. A typo needs neither a full plan nor an ADR.
-- Keep decisions, proposals, unknowns and observations distinct.
-- Maintain each piece of information in one place and link to it elsewhere.
-- Use CI and repository settings to enforce selected technical requirements.
-- The workflow grants no access to production or third-party systems.
+In the [PL and EN comparison](docs/pilot-pl-en-0.5.1.md), both editions met the criteria for analysis, review and implementation with explicitly selected skills. [Installation tests](docs/installation-checks.md) and the [30 evaluation cases](evals/README.md) cover separate checks.
+
+## Roadmap
+
+We plan to evaluate automatic skill selection on more prompts, compare both editions on migrations and collect experiences from other projects. [Report a case or suggest an improvement](CONTRIBUTING.md).
 
 ## Repository checks
 
-Use Python 3.11 or later. The validators and tests use the standard library.
-
-```text
+```sh
 python scripts/validate.py
 python scripts/validate_evals.py
 python -m unittest discover -s tests -v
 git diff --check
 ```
 
-This repository has no GitHub Actions workflows. Run these checks locally.
-After committing, run `git diff --check origin/main...HEAD` against the
-current base. Include all results in the PR.
+Run these checks locally to validate structure, plugin catalogs and validator behavior. [Agent behavior](docs/pilot.md) requires separate trials.
 
-Assess agent behavior separately using the [evaluation guide](evals/README.md).
-The [pilot reports](docs/pilot.md#completed-trials) identify what was tested.
-The [original pilot](docs/pilot-2026-11-02.md) used disposable repositories.
-In [three delegation trials](docs/pilot-2026-11-26.md), a single agent
-achieved the same outcomes with fewer tokens. The maintainers chose to
-leave the skills unchanged. See also the [model guidance](docs/model-guidance.md)
-and [comparison of Astra, Sol and Terra](docs/pilot-2026-12-15.md).
-
-## Technical references
-
-The Polish maintainers checked these references on 2026-10-29. They describe
-the Codex mechanisms used to distribute the proposed workflow.
-
-- [AGENTS.md instructions](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
-- [Creating and discovering skills](https://learn.chatgpt.com/docs/build-skills)
-- [Packaging a plugin](https://developers.openai.com/plugins/build/plugins)
-
-## License
-
-The materials are available under the [MIT license](LICENSE).
+[Workflow](docs/workflow.md) · [Adoption](docs/adoption.md) · [Verification](docs/verification.md) · [Model guidance](docs/model-guidance.md) · [Templates](templates/) · [Language editions](docs/translation.md)
