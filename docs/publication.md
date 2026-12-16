@@ -4,7 +4,7 @@ These materials are for maintainers. Visibility, release publication and submiss
 
 ## GitHub profile
 
-- **Description** — Eight skills for Codex and Claude Code. From change analysis to tests, review and a ready-to-review PR.
+- **Description** — Eight skills for Codex and Claude Code. Analyze a change, test it, review the code and prepare a pull request.
 - **Topics** — `ai-agents`, `agent-skills`, `claude-code`, `codex`, `code-review`, `developer-tools`, `software-engineering`
 - **Social preview** — [PNG 1280 × 640](../assets/social-preview.png) · [SVG](../assets/social-preview.svg)
 

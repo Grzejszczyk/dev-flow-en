@@ -17,8 +17,26 @@ On December 16, 2026, we fetched both editions from GitHub in four isolated prof
 
 On the baseline revisions Claude Code displayed `0.5.1` after installation and a short commit SHA after refresh. The skill content stayed the same. We added the version to the Claude marketplace entry and a check against `plugin.json`.
 
+## Retest with the updated catalog
+
+Both clients fetched the review revisions from GitHub by full commit SHA.
+After refresh Claude Code still displayed `0.5.1` in both languages.
+All four trials discovered eight skills. All 19 files matched the corresponding
+language edition. These SHAs identify the trials before squash merge. To
+repeat them, choose an available commit with the same manifests and `skills/`
+directory.
+
+| Language | Tested commit | Codex trial |
+| --- | --- | --- |
+| PL | `20eed8269b595ac0a8c766b366131c3b5fa2e9e4` | Upgraded from `0.5.0` by removing the test source and reinstalling |
+| EN | `9924f84e2c9cb97480f0dc3e9fc527d024b073df` | Fresh profile, installation and refresh |
+
+The Polish upgrade started at commit `d2bf455c0d3bec842af9bb5e4e374587e9f3612f`.
+The English edition starts at `0.5.1`, so there was no upgrade from `0.5.0` to test.
+In Claude Code we tested refreshing the current version in both languages.
+
 ## Limits
 
-Client discovery does not establish which skill a model selects for a free-form prompt. This check did not assess model selection, other operating systems or installation from a public directory. The [behavior trials](pilot-pl-en-0.5.1.md) supplied the skill explicitly. The [evaluation catalog](../evals/README.md) describes a separate selection procedure.
+Static review covered 17 positive and 19 negative selection prompts per edition. Client discovery does not establish which skill a model selects for a free-form prompt. This check did not assess model selection, other operating systems or installation from a public directory. The [behavior trials](pilot-pl-en-0.5.1.md) supplied the skill explicitly. The [evaluation catalog](../evals/README.md) describes a separate selection procedure.
 
 [Codex](plugin-installation.md) · [Claude Code](claude-code.md) · [Historical 0.1.0 trial](plugin-verification.md)

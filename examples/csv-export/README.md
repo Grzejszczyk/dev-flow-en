@@ -33,7 +33,7 @@ Expect three passing tests and `OK`. The example runs offline without the plugin
 
 > Check whether the export preserves order and values. Look for regressions beyond CSV formatting.
 
-[`aew-review-change`](../../skills/aew-review-change/SKILL.md) · The [tests](test_export_codes.py) parse the CSV and compare the rows with the input. A separate case checks for a header and input mutation. In a copy, try joining the codes by hand or sorting the list. Run the tests again to see the regression.
+[`aew-review-change`](../../skills/aew-review-change/SKILL.md) · The [tests](test_export_codes.py) parse the CSV and compare the rows with the input. A separate test verifies that the output has no header and the input list stays unchanged. In a copy, try joining the codes with commas or sorting the list. Run the tests again to see the regression.
 
 ## 4. Sample PR description
 
