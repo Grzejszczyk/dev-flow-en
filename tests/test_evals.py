@@ -13,10 +13,10 @@ class EvaluationTests(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
-        (self.root / "skills/aew-example").mkdir(parents=True)
-        (self.root / "skills/aew-example/SKILL.md").write_text("example\n", encoding="utf-8")
+        (self.root / "skills/df-example").mkdir(parents=True)
+        (self.root / "skills/df-example/SKILL.md").write_text("example\n", encoding="utf-8")
         (self.root / "evals/fixtures/project").mkdir(parents=True)
-        self.path = self.root / "evals/cases/aew-example.json"
+        self.path = self.root / "evals/cases/df-example.json"
         self.path.parent.mkdir(parents=True)
         self.case = {
             "id": "example", "prompt": "Analyze this.", "fixture": "project",
@@ -25,7 +25,7 @@ class EvaluationTests(unittest.TestCase):
             "evidence": ["Diff and trace"],
         }
         self.pack = {
-            "skill": "aew-example",
+            "skill": "df-example",
             "triggers": {"positive": ["Analyze", "Assess the scope"],
                          "negative": ["Write a poem", "Explain a term"]},
             "cases": [self.case],
@@ -38,6 +38,13 @@ class EvaluationTests(unittest.TestCase):
     def test_valid_catalog(self):
         self.assertEqual([], self.check())
 
+    def test_legacy_name_is_rejected_even_when_paths_match(self):
+        skill = self.root / "skills/df-example"
+        skill.rename(skill.with_name("aew-example"))
+        self.pack["skill"] = "aew-example"
+        self.path = self.path.with_name("aew-example.json")
+        self.assertTrue(any("invalid skill name" in error for error in self.check()))
+
     def test_missing_catalog(self):
         self.assertTrue(evaluation_errors(self.root))
 
@@ -46,7 +53,7 @@ class EvaluationTests(unittest.TestCase):
         self.assertTrue(any("JSON" in error for error in evaluation_errors(self.root)))
 
     def test_unknown_skill_and_missing_coverage(self):
-        self.pack["skill"] = "aew-missing"
+        self.pack["skill"] = "df-missing"
         errors = self.check()
         self.assertTrue(any("unknown skill" in error for error in errors))
         self.assertTrue(any("missing evaluation pack" in error for error in errors))

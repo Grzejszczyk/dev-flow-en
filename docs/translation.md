@@ -2,7 +2,12 @@
 
 We develop the shared workflow in the [Polish edition](https://github.com/Grzejszczyk/dev-flow-pl). Both editions have the same capabilities, file layout and package version. Each repository works independently and has its own Git history.
 
-## Baseline
+Both repositories use the `df` marketplace and `df-*` skill names in `0.6.0`. The [migration](migration-0.6.0.md) starts from the `0.5.1` commits on `main` after merging the publication changes.
+
+- PL · `e6503b75b735a22c5ef9a77ad0d2ec8dfa6ad152`
+- EN · `b8caaf3e6e016e9c917a9b51ddc27fd81ce62ac2`
+
+## Baseline for the 0.5.1 trials
 
 | Item | Value |
 | --- | --- |

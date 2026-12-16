@@ -1,10 +1,12 @@
 # Installing dev-flow in Claude Code
 
+If you use `dev-flow@aew`, follow the [0.6.0 migration](migration-0.6.0.md) first. The commands below target `df`.
+
 Check `claude --version` and `claude plugin --help` in your terminal. You need plugin support, Git and read access to the repository. For a private source, confirm Git can fetch the files with your existing credentials.
 
 ## Installing from GitHub
 
-Both editions use `dev-flow@aew`. Check the origin of any existing source with `claude plugin marketplace list`. Use separate profiles for side-by-side testing. The [quick start](../README.md#quick-start) covers shell installation. By default the plugin is available across projects for that user.
+Both editions use `dev-flow@df`. Check the origin of any existing source with `claude plugin marketplace list`. Use separate profiles for side-by-side testing. The [quick start](../README.md#quick-start) covers shell installation. By default the plugin is available across projects for that user.
 
 In a Claude Code session, version 2.1.275 or later, you can also install with one command.
 
@@ -12,7 +14,7 @@ In a Claude Code session, version 2.1.275 or later, you can also install with on
 /plugin install dev-flow --marketplace Grzejszczyk/dev-flow-en
 ```
 
-To pin a revision on a client that supports full SHAs, run `claude plugin marketplace add Grzejszczyk/dev-flow-en#FULL_SHA` in your shell with the full SHA from this repository. Then run `claude plugin install dev-flow@aew`.
+To pin a revision on a client that supports full SHAs, run `claude plugin marketplace add Grzejszczyk/dev-flow-en#FULL_SHA` in your shell with the full SHA from this repository. Then run `claude plugin install dev-flow@df`.
 
 ## Verification and updates
 
@@ -24,14 +26,14 @@ claude plugin details dev-flow
 Check the version and eight [skills](../README.md#skills). Start a new session or run `/reload-plugins`. Type `/dev-flow:` and check the suggestions. Try this command in the sample registry.
 
 ```text
-/dev-flow:aew-analyze-change Analyze CSV export without editing files.
+/dev-flow:df-analyze-change Analyze CSV export without editing files.
 ```
 
 To fetch changes from a tracked branch, run the commands below. Start a new session afterward and repeat the check.
 
 ```sh
-claude plugin marketplace update aew
-claude plugin update dev-flow@aew
+claude plugin marketplace update df
+claude plugin update dev-flow@df
 ```
 
 ## Project instructions

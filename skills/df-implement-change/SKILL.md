@@ -1,5 +1,5 @@
 ---
-name: aew-implement-change
+name: df-implement-change
 description: "Implement a feature, fix a bug, refactor code, or edit documentation within the agreed scope. Select appropriate tests and review your own changes."
 ---
 

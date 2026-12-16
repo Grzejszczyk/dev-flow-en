@@ -40,16 +40,16 @@ optional. Avoid installing duplicate skills from the repository and the plugin.
 
 For example, after making the skill available, try this request.
 
-> Use $aew-analyze-change to analyze the change described in this issue.
+> Use $df-analyze-change to analyze the change described in this issue.
 > Give me acceptance criteria and the data impact. Analysis only for now.
 
 ## Plugin distribution
 
 For Claude Code, see [installation and project rule import](claude-code.md).
-Both clients read the same `skills/aew-*/SKILL.md` files.
+Both clients read the same `skills/df-*/SKILL.md` files.
 
 For Codex, the repository provides a [manifest](../plugin.json) and the
-[aew marketplace](../.agents/plugins/marketplace.json). The plugin reads
+[df marketplace](../.agents/plugins/marketplace.json). The plugin reads
 `skills/` directly so there is only one copy of each procedure.
 The [installation guide](plugin-installation.md) explains how to install
 and update from a pinned commit.
@@ -72,7 +72,7 @@ and identify the exact source by the marketplace's pinned SHA.
 
 ## New projects
 
-Use [aew-create-application](../skills/aew-create-application/SKILL.md) to
+Use [df-create-application](../skills/df-create-application/SKILL.md) to
 build an application from scratch. Adopting dev-flow in the project is a
 separate task. If requested, use the profile and templates, selecting only
 the materials you need. Do not copy the example project's stack, data, or

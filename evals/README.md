@@ -6,7 +6,7 @@ Run agent trials on request. The local validator checks the catalog structure.
 
 ## Contract
 
-Each `cases/aew-*.json` file contains `skill`, `triggers` and `cases`.
+Each `cases/df-*.json` file contains `skill`, `triggers` and `cases`.
 The prompts in `triggers.positive` are realistic requests that call for this
 skill. The related requests in `triggers.negative` should leave it inactive.
 The catalog alone cannot measure selection accuracy.
