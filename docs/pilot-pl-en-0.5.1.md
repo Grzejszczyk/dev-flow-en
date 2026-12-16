@@ -29,7 +29,8 @@ Use the [evaluation procedure](../evals/README.md) with the Polish
 and English translation commit `c7e7f6cf53e950303c8ac85453b1272259fdfd63`.
 The English Git trees are `2e8e4aaad7329e209d2b6a7648be06e7547f6638` for
 `skills/` and `9aff05c938a3f27a80d9a8732a95af7d3982d0cc` for `evals/`.
-These trees identify the content even if the PR is squashed.
+The squash commit `f9d8536cf9fab0670c6bbab3fcf79b3293a37d67` on `main`
+contains these same trees. Use that revision to reproduce the English trial.
 
 - Start a fresh agent session for each row below. Use the same host model
   settings. This trial used Codex Desktop 26.1209.5187.0 on Windows

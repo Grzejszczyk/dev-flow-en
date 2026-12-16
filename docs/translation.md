@@ -1,41 +1,26 @@
-# Maintaining the English edition
+# Maintaining the language editions
 
-The Polish edition defines the workflow. This repository has its own Git
-history so English readers can use the package without a Polish checkout.
+We develop the shared workflow in the [Polish edition](https://github.com/Grzejszczyk/dev-flow-pl). Both editions have the same capabilities, file layout and package version. Each repository works independently and has its own Git history.
 
-## Source revision
+## Baseline
 
 | Item | Value |
 | --- | --- |
-| Source | [Grzejszczyk/dev-flow-pl](https://github.com/Grzejszczyk/dev-flow-pl) |
-| Source package version | `0.5.1` |
-| Source commit | [430c7ba343b9cece21e4dc1b985615f1173cb2a4](https://github.com/Grzejszczyk/dev-flow-pl/commit/430c7ba343b9cece21e4dc1b985615f1173cb2a4) |
+| Source version | `0.5.1` |
+| PL skill source | [430c7ba343b9cece21e4dc1b985615f1173cb2a4](https://github.com/Grzejszczyk/dev-flow-pl/commit/430c7ba343b9cece21e4dc1b985615f1173cb2a4) |
+| Matching EN skill revision | `f9d8536cf9fab0670c6bbab3fcf79b3293a37d67` |
 
-Use the **English commit** when pinning a plugin installation or a project
-profile. The source commit above identifies the material translated.
+These revisions identify the paired baseline before publication preparation. The [changelog](../CHANGELOG.md) covers subsequent documentation and packaging work. Always pin installations and project profiles to a SHA from the chosen language repository.
 
-## Updating the translation
+## Next update
 
-1. Choose a reviewed Polish commit. Verify the source repository and its
-   `plugin.json` version. In the Polish checkout, compare the two complete
-   snapshots with `git diff --name-status --find-renames OLD_SHA NEW_SHA`.
-   Use the source commit above as `OLD_SHA`. Inspect the corresponding diff,
-   including removed and renamed files.
-2. On a branch in this repository, update the affected English files and
-   their references. Keep English installation URLs, local translation notes
-   and trial results. Check heading anchors, case IDs, examples, fixture
-   literals and assertions together. Keep the MIT license and attribution.
-3. Preserve skill names, metadata formats, package identity and test coverage.
-   Match the source package version and update the table above. If a
-   translation exposes an issue in the standard, raise it for the Polish
-   edition before changing shared behavior.
-4. Run the [repository checks](../README.md#repository-checks). Compare the
-   meaning of scope, approvals, exceptions and required evidence. For affected
-   scenarios, use the [evaluation guide](../evals/README.md) to compare the
-   editions in fresh sessions. Record gaps separately from passing checks.
-5. Open an English PR with the previous and new Polish revisions, local
-   adaptations, checks and limitations. Merge and release are separate
-   decisions. Updating this repository leaves existing PL installations alone.
+1. Choose a reviewed Polish commit and verify the version in `plugin.json`. In the Polish checkout run `git diff --name-status --find-renames OLD_SHA NEW_SHA` against the last synchronized revision. Include deletions and renames.
+2. Translate only the changes. Preserve paths, skill names, contracts, cases, tests and license. Localize text, heading anchors and installation URLs. Keep evidence linked to the revisions actually tested. Exclude local directories.
+3. Update both catalogs and version numbers together. Run the [checks](../README.md#repository-checks) in each checkout. With the two repositories side by side, run the following command from either one.
 
-This is a maintainer procedure. Synchronization runs on request and does not
-require repository automation or access to anyone's installed plugin.
+```sh
+python scripts/check_mirror.py ../dev-flow-pl ../dev-flow-en
+```
+
+4. Review the meaning of approvals, exceptions, sample data and verification criteria. The structure check cannot judge translation quality. When behavior changes, run the [relevant cases](../evals/README.md) in fresh sessions and record limitations.
+5. Record the source version, matching changes and check results in the PRs. After merge record both target SHAs in the release notes. Synchronize on request. Leave visibility and user installations unchanged.

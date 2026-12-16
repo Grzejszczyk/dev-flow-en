@@ -1,79 +1,51 @@
 # Installing dev-flow in Claude Code
 
-You need Git, read access to this repository and a version of Claude Code
-with plugin support. Check `claude --version` and `claude plugin --help`
-in your terminal. For a private repository, confirm that Git can read it
-with your existing credentials.
+Check `claude --version` and `claude plugin --help` in your terminal. You need plugin support, Git and read access to the repository. For a private source, confirm Git can fetch the files with your existing credentials.
 
 ## Installing from GitHub
 
-If you already have a marketplace named `aew`, check its origin with
-`claude plugin marketplace list` before proceeding. The English and Polish
-editions use the same marketplace and plugin names. To keep an existing
-Polish installation, use a separate test configuration for English.
+Both editions use `dev-flow@aew`. Check the origin of any existing source with `claude plugin marketplace list`. Use separate profiles for side-by-side testing. The [quick start](../README.md#quick-start) covers shell installation. By default the plugin is available across projects for that user.
 
-From your home directory or project directory, run the following commands
-once the catalog is on `main`.
+In a Claude Code session, version 2.1.275 or later, you can also install with one command.
 
-```powershell
-claude plugin marketplace add Grzejszczyk/dev-flow-en
-claude plugin install dev-flow@aew
+```text
+/plugin install dev-flow --marketplace Grzejszczyk/dev-flow-en
+```
+
+To pin a revision on a client that supports full SHAs, run `claude plugin marketplace add Grzejszczyk/dev-flow-en#FULL_SHA` in your shell with the full SHA from this repository. Then run `claude plugin install dev-flow@aew`.
+
+## Verification and updates
+
+```sh
 claude plugin list
 claude plugin details dev-flow
 ```
 
-The default user scope makes the plugin available across projects.
-To reproduce an installation at a specific revision with Claude Code
-2.1.324 or later, use `Grzejszczyk/dev-flow-en#FULL_SHA` as the source in
-the first command. Substitute the full English commit SHA containing
-the Claude catalog, including when testing a PR.
-
-Open a new Claude Code session in your project or run `/reload-plugins`
-in the current session. Type `/dev-flow:` and check the suggestions against
-the [complete skill list](../README.md#skills). Try a prompt such as this one.
+Check the version and eight [skills](../README.md#skills). Start a new session or run `/reload-plugins`. Type `/dev-flow:` and check the suggestions. Try this command in the sample registry.
 
 ```text
-/dev-flow:aew-analyze-change Analyze the change described in this issue. Analysis only for now.
+/dev-flow:aew-analyze-change Analyze CSV export without editing files.
 ```
 
-To pick up changes from a tracked branch, run
-`claude plugin marketplace update aew` followed by
-`claude plugin update dev-flow@aew`. Then start a new session.
-See [managing plugins](https://code.claude.com/docs/en/plugins/install).
+To fetch changes from a tracked branch, run the commands below. Start a new session afterward and repeat the check.
 
-## Shared project instructions
+```sh
+claude plugin marketplace update aew
+claude plugin update dev-flow@aew
+```
 
-The [Claude marketplace](../.claude-plugin/marketplace.json) points to the
-package root. Claude discovers the same `skills/` directory as Codex.
-Update each procedure once in its own `SKILL.md`.
+## Project instructions
 
-Keep project rules in the project's own `AGENTS.md`. To load them in
-Claude Code, put this import in the adjacent `CLAUDE.md`. If the file
-already exists, append the import and preserve the other instructions.
+The [Claude marketplace](../.claude-plugin/marketplace.json) points at the package root. Both clients read the same `skills/` files. Keep project rules in the project’s `AGENTS.md`. Append this import to the adjacent `CLAUDE.md` and preserve existing instructions.
 
 ```text
 @AGENTS.md
 ```
 
-See [this repository's import](../CLAUDE.md). Under the default configuration
-described in the source edition, Claude Code 2.1.277 and later can also read
-`AGENTS.md` directly when the working directory and its parents contain
-no Claude project instruction files. Check the loaded files with `/memory`
-in a new session. See [loading project instructions](https://code.claude.com/docs/en/memory).
+See [the import in this repository](../CLAUDE.md). Check the loaded files with `/memory` in a new session. See [adoption](adoption.md) for template selection and project setup.
 
-Installing the skills makes the procedures available. Select the workflow
-documents, templates and project profile separately using the
-[adoption guide](adoption.md).
+## Local testing
 
-## Checking the package before a GitHub installation
+Run `claude plugin validate .` at the repository root. In an isolated profile you can add the directory with `claude plugin marketplace add ./` and install the plugin. The [installation results](installation-checks.md) and [skill selection cases](../evals/README.md) address different questions.
 
-Run `claude plugin validate .` from the cloned repository. To test distribution
-as well, add the local directory using `claude plugin marketplace add ./` in
-an isolated test configuration, install `dev-flow@aew` and check the full
-skill list in a fresh session.
-
-Evaluate skill selection and execution separately using the
-[evaluation cases](../evals/README.md). For example, compare an explicit
-request for the analysis skill with an analysis prompt that omits its name.
-Record the chosen skill, the outcome and any file changes.
-See [creating and testing a marketplace](https://code.claude.com/docs/en/plugins/create-marketplace).
+[Managing plugins](https://code.claude.com/docs/en/plugins/install) · [Project instructions](https://code.claude.com/docs/en/memory) · [Marketplace](https://code.claude.com/docs/en/plugins/create-marketplace)

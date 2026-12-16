@@ -7,8 +7,8 @@ does not make an agent load them automatically.
 
 1. Read the local instructions and check the repository state.
 2. Select a full commit SHA from this English repository. Avoid calling it
-   a stable release before a release tag exists. You need access to the
-   private repository.
+   a stable release before a release tag exists. For a private repository,
+   you need read access.
 3. Fill out the [project profile](../templates/project-profile.md) using
    verified project configuration. Mark unknown values as open questions.
 4. Adapt the [AGENTS.md excerpt](../templates/project-agents.md) while

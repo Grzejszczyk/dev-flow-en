@@ -8,6 +8,7 @@
     {
       "name": "dev-flow",
       "source": "./",
+      "version": "0.5.1",
       "description": "Shared procedures for building applications and changing existing software."
     }
   ]
