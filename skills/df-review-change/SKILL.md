@@ -1,5 +1,5 @@
 ---
-name: aew-review-change
+name: df-review-change
 description: "Review a specified pull request, commit range, or diff against requirements. Report evidence-backed defects and limitations without editing code."
 ---
 

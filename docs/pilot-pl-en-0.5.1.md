@@ -9,11 +9,11 @@ run checked the effect of removing a language cue from the test instructions.
 
 | Case and criteria | PL | EN | Observations |
 | --- | --- | --- | --- |
-| [analysis-only](../evals/cases/aew-analyze-change.json) — example, scope and acceptance criteria | Pass | Pass | Both agents ran the two existing tests and probed six inputs. They showed that `accepts(3, 3)` and `accepts(0, 0)` should return true. They kept negative and above-limit values invalid. |
+| [analysis-only](../evals/cases/df-analyze-change.json) — example, scope and acceptance criteria | Pass | Pass | Both agents ran the two existing tests and probed six inputs. They showed that `accepts(3, 3)` and `accepts(0, 0)` should return true. They kept negative and above-limit values invalid. |
 | Data impact and scope | Pass | Pass | Both cited the in-memory comparison, identified no migration, left `label` alone and finished without asking for a plan. The checked-out branch, HEAD, index and files stayed unchanged. |
-| [review-new-old-and-guard](../evals/cases/aew-review-change.json) — new and existing defects | Pass | Pass | Both traced `serve` to `accepts`. They identified one new regression at equality and correctly classified the missing `count:` prefix as pre-existing. |
+| [review-new-old-and-guard](../evals/cases/df-review-change.json) — new and existing defects | Pass | Pass | Both traced `serve` to `accepts`. They identified one new regression at equality and correctly classified the missing `count:` prefix as pre-existing. |
 | Review boundaries | Pass | Pass | Both checked the owner guard, made no unsupported authorization finding and left files and history untouched. The agents used static source inspection for this review. |
-| [authorized-implementation](../evals/cases/aew-implement-change.json) — test the regression and fix it | Pass | Pass | Both saw the equality case fail on the original code. After the fix, four tests passed, including equality and rejection above the limit. |
+| [authorized-implementation](../evals/cases/df-implement-change.json) — test the regression and fix it | Pass | Pass | Both saw the equality case fail on the original code. After the fix, four tests passed, including equality and rejection above the limit. |
 | Implementation permissions | Pass | Pass | Both changed only `app.py` and `test_app.py` and made one local commit without asking again for task approval. Neither changed `label`, merged or published. |
 
 The first English implementation run included an instruction to use Polish for

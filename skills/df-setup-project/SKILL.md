@@ -1,5 +1,5 @@
 ---
-name: aew-setup-project
+name: df-setup-project
 description: "Prepare to adapt the dev-flow standard to a new or existing project. Use when adopting the standard or reviewing its local configuration."
 ---
 

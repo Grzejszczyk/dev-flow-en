@@ -1,5 +1,5 @@
 ---
-name: aew-create-application
+name: df-create-application
 description: "Build and run a new application from scratch or from an existing scaffold, including inside a larger repository. Use when asked to create an application. Skip for analysis alone, dev-flow setup, or adding a feature to an existing application."
 ---
 

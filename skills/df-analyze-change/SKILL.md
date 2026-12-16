@@ -1,5 +1,5 @@
 ---
-name: aew-analyze-change
+name: df-analyze-change
 description: "Analyze a proposed software change before implementation. Cover scope, behavior examples, acceptance criteria, data impact, and key decisions."
 ---
 

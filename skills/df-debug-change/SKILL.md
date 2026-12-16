@@ -1,5 +1,5 @@
 ---
-name: aew-debug-change
+name: df-debug-change
 description: "Diagnose application, test, or build failures. Reproduce the symptoms, narrow down the cause, and test a hypothesis. Use for failures or unexpected behavior. Fix only what the user requested."
 ---
 

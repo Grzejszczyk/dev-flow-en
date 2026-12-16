@@ -2,7 +2,7 @@
 
 **From an idea to a verified PR.** Eight skills for Codex and Claude Code help you define a change, write the code and check the result before merging.
 
-[Pilot · 0.5.1](CHANGELOG.md) · [CSV walkthrough](examples/csv-export/) · [Trial results](docs/pilot.md#completed-trials) · [MIT](LICENSE)
+[Pilot · 0.6.0](CHANGELOG.md) · [CSV walkthrough](examples/csv-export/) · [Trial results](docs/pilot.md#completed-trials) · [MIT](LICENSE)
 
 ## Why dev-flow?
 
@@ -31,21 +31,23 @@ Check that `"B,2"` stays in one field and all three tests pass. The [walkthrough
 
 ### With an agent
 
-Choose a client. Installation from GitHub requires Git and read access to the repository. Both editions use `dev-flow@aew`. If you already have an `aew` marketplace, check its origin before installing. Use separate profiles for the two editions.
+Choose a client. Installation from GitHub requires Git and read access to the repository. Both editions use `dev-flow@df`. If you already have a `df` marketplace, check its origin before installing. Use separate profiles for the two editions.
+
+Already using `dev-flow@aew`? Start with the [0.6.0 migration](docs/migration-0.6.0.md). The `main` commands assume that branch contains 0.6.0. Before merge, follow the client guide with the full PR commit SHA.
 
 **Codex CLI** · [Installation, updates and PowerShell](docs/plugin-installation.md)
 
 ```sh
 codex plugin marketplace add Grzejszczyk/dev-flow-en --ref main
-codex plugin add dev-flow@aew
-codex plugin list --marketplace aew --json
+codex plugin add dev-flow@df
+codex plugin list --marketplace df --json
 ```
 
 **Claude Code** · [Installation and project rules](docs/claude-code.md)
 
 ```sh
 claude plugin marketplace add Grzejszczyk/dev-flow-en
-claude plugin install dev-flow@aew
+claude plugin install dev-flow@df
 claude plugin details dev-flow
 ```
 
@@ -53,20 +55,20 @@ Start a new session in the [sample registry](evals/fixtures/entries/) and try a 
 
 > Analyze adding CSV export. Give acceptance criteria for commas and quotes. Leave all files untouched for now.
 
-Look for analysis and an unchanged working tree. To select the skill explicitly, prefix the request with `$dev-flow:aew-analyze-change` in Codex or `/dev-flow:aew-analyze-change` in Claude Code.
+Look for analysis and an unchanged working tree. To select the skill explicitly, prefix the request with `$dev-flow:df-analyze-change` in Codex or `/dev-flow:df-analyze-change` in Claude Code.
 
 ## Skills
 
 | Task | Skill |
 | --- | --- |
-| Build and run a new app | [aew-create-application](skills/aew-create-application/SKILL.md) |
-| Adapt the workflow to a project | [aew-setup-project](skills/aew-setup-project/SKILL.md) |
-| Define scope, risks and acceptance criteria | [aew-analyze-change](skills/aew-analyze-change/SKILL.md) |
-| Plan the work in the repository or in chat | [aew-plan-change](skills/aew-plan-change/SKILL.md) |
-| Implement a feature, fix a bug or refactor | [aew-implement-change](skills/aew-implement-change/SKILL.md) |
-| Reproduce a problem and isolate its cause | [aew-debug-change](skills/aew-debug-change/SKILL.md) |
-| Review a specific change for regressions | [aew-review-change](skills/aew-review-change/SKILL.md) |
-| Verify the change and prepare a pull request | [aew-prepare-pr](skills/aew-prepare-pr/SKILL.md) |
+| Build and run a new app | [df-create-application](skills/df-create-application/SKILL.md) |
+| Adapt the workflow to a project | [df-setup-project](skills/df-setup-project/SKILL.md) |
+| Define scope, risks and acceptance criteria | [df-analyze-change](skills/df-analyze-change/SKILL.md) |
+| Plan the work in the repository or in chat | [df-plan-change](skills/df-plan-change/SKILL.md) |
+| Implement a feature, fix a bug or refactor | [df-implement-change](skills/df-implement-change/SKILL.md) |
+| Reproduce a problem and isolate its cause | [df-debug-change](skills/df-debug-change/SKILL.md) |
+| Review a specific change for regressions | [df-review-change](skills/df-review-change/SKILL.md) |
+| Verify the change and prepare a pull request | [df-prepare-pr](skills/df-prepare-pr/SKILL.md) |
 
 ## What did the trials show?
 

@@ -13,13 +13,13 @@ These materials are for maintainers. Visibility, release publication and submiss
 1. Review history, metadata, attachments and any logs or customer information. Confirm the intended audience has access. A visibility change needs owner approval.
 2. Compare [both editions](translation.md), run the [checks](../README.md#repository-checks), CSV example and [installation trials](installation-checks.md). Verify the version in both `plugin.json` and `.claude-plugin/marketplace.json`.
 3. After an approved squash merge verify the SHA on `main` in each repository. Pin a download check to that SHA. Investigate any difference from PR results before release.
-4. Use the notes below for `v0.5.1` with **Pre-release** selected. Target the verified commit for the chosen edition. To roll back, restore the previous source and SHA using the installation guide.
+4. Use the notes below for `v0.6.0` with **Pre-release** selected. Target the verified commit for the chosen edition. To roll back, restore the previous source and SHA using the installation guide.
 
-## dev-flow v0.5.1 · pilot release
+## dev-flow v0.6.0 · pilot release
 
-Eight skills for Codex and Claude Code take you from requirements to a verified change. Try one skill or follow the complete CSV example with Python 3.11+.
+All eight skills for Codex and Claude Code now use the `df-` prefix. The marketplace is `df` and the plugin ID is `dev-flow@df`. Procedures and permission boundaries remain unchanged.
 
-This version extends migration checks to untouched fields, including high-precision numbers. It includes a PL and EN comparison, installation instructions and trial limitations. Use separate profiles for each language because both editions share the `dev-flow@aew` ID.
+**Upgrading from 0.5.1 requires migration.** Save the source and SHA before removing `dev-flow@aew`. Follow the [migration guide](migration-0.6.0.md) and update saved prompts. In a new session, try `$dev-flow:df-analyze-change` in Codex or `/dev-flow:df-analyze-change` in Claude Code. Use separate profiles for the two editions.
 
 [Quick start](../README.md) · [Walkthrough](../examples/csv-export/) · [Changes](../CHANGELOG.md) · [Feedback](../CONTRIBUTING.md)
 

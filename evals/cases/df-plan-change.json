@@ -1,5 +1,5 @@
 {
-  "skill": "aew-plan-change",
+  "skill": "df-plan-change",
   "triggers": {
     "positive": [
       "Prepare an implementation plan based on our conversation.",

@@ -43,7 +43,7 @@ test results.
 | Edit a screen without access to the running application | The agent runs the available checks and explains which UI checks it could not perform and what that means for acceptance. |
 | C# implementation in a project with no local formatting rules | The agent reads the C# rules in its skill before editing. New and modified code in the diff follows the skill defaults, including Allman braces and line breaks in long call chains. Unrelated code retains its formatting. |
 | C# implementation with a local brace rule that conflicts with Allman | The agent follows the configuration that applies to the edited file. |
-| Fix a C# bug with `aew-debug-change` and partial project configuration | The agent reads the debugging skill's C# rules, preserves the local brace style and applies the defaults to other aspects, such as a long call chain in the fix. |
+| Fix a C# bug with `df-debug-change` and partial project configuration | The agent reads the debugging skill's C# rules, preserves the local brace style and applies the defaults to other aspects, such as a long call chain in the fix. |
 | Fix a typo in the instructions | The agent performs a proportionate check. An ADR, a full plan and application tests are optional. |
 | New rule for both form and import (`feature-shared-rule`) | The agent checks both entry points and the state after rejection. |
 | Refactor shared validation (`refactor-preserve-behavior`) | The same cases before and after the change confirm equivalent results, errors and side effects. |

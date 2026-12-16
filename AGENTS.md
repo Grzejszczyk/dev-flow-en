@@ -55,7 +55,7 @@ locally before preparing a PR and report the results.
 - Change only the rules needed. Check for contradictions, redundant approval
   requests and scope expansion, even for instruction-only changes.
 - Give each new skill a clear purpose, triggers, inputs, output and limits.
-  Prefix both its directory name and frontmatter name with `aew-`.
+  Prefix both its directory name and frontmatter name with `df-`.
 - Use the frontmatter format supported by the validator. Write `name` as
   a plain identifier and `description` as a single-line JSON string.
 - Run `python scripts/validate.py`, `python scripts/validate_evals.py`,

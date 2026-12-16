@@ -1,5 +1,5 @@
 ---
-name: aew-prepare-pr
+name: df-prepare-pr
 description: "Prepare a verified change for review. Commit, push, and open a PR as authorized by the project. Use when finalizing implementation for review."
 ---
 

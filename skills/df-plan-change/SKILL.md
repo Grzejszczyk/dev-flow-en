@@ -1,5 +1,5 @@
 ---
-name: aew-plan-change
+name: df-plan-change
 description: "Prepare an implementation plan based on the conversation, analysis, and agreed requirements. Use when the user asks for a plan or accepts an offer to prepare one."
 ---
 

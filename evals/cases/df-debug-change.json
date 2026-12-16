@@ -1,5 +1,5 @@
 {
-  "skill": "aew-debug-change",
+  "skill": "df-debug-change",
   "triggers": {
     "positive": [
       "Find out why the tests are failing. No edits for now.",

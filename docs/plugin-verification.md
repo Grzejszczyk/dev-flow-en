@@ -50,9 +50,7 @@ does not run GitHub Actions.
 
 ## Repeating the checks
 
-These results apply to the historical name `ai-engineering-workflow`.
-The rename to `dev-flow` requires a separate check of the new SHA. Expect
-skill names to start with `dev-flow:` and retain the `aew-*` identifiers.
+This trial covered the historical name `ai-engineering-workflow`. Verify each subsequent revision using its own SHA. Skill identifiers began with `dev-flow:aew-` in dev-flow 0.5.1. From 0.6.0 onward expect `dev-flow:df-`.
 
 Follow the [installation instructions](plugin-installation.md) for the selected
 SHA and check `installed` and `enabled`. In a new session, confirm that the skill
