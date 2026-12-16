@@ -2,6 +2,19 @@
 
 ## Verifying 0.6.0
 
+### Installation from `main` after merge
+
+On December 16, 2026, we installed `dev-flow@df` from GitHub in four fresh Windows profiles. We tested each edition with Codex CLI 0.178.0-alpha.5 and Claude Code 2.1.349. The table shows how many skills each client discovered under the expected names both after installation and after refresh.
+
+| Language | Verified commit on `main` | Codex | Claude Code |
+| --- | --- | --- | --- |
+| PL | `a73bd06b8a45290d9e8a36281fd78b503b765c56` | 8/8 | 8/8 |
+| EN | `80a1be76f8a7bf6990e6420b2689435b7b2d56e1` | 8/8 | 8/8 |
+
+In each profile we confirmed that `0.6.0` was enabled, verified the commit and matched the SHA-256 hashes of all 19 skill files after normalizing line endings. A fresh Codex process returned the `dev-flow:df-*` names through `skills/list`. We checked `plugin list` and `plugin details dev-flow` in Claude Code. We fetched EN with an account that had access to the private repository.
+
+### Installation and migration before merge
+
 On December 16, 2026, we tested Codex CLI 0.178.0-alpha.5 and Claude Code 2.1.349 on Windows. We used eight separate profiles, one per combination of language, client and installation path. We fetched 0.5.1 from `main` and pinned 0.6.0 to the full GitHub commit SHA before merge.
 
 | Language | Starting revision for 0.5.1 | Tested revision for 0.6.0 |
@@ -19,7 +32,7 @@ The counts show skills discovered under the expected names. We called `skills/li
 
 After refreshing all eight installations, the version remained `0.6.0` and names still matched `dev-flow:df-*`. Migrated profiles had no active `aew` marketplace. We then restored the earlier SHA in those four profiles and confirmed `0.5.1`, eight `dev-flow:aew-*` names and all files.
 
-Comparison to the starting revision confirmed that the identifiers changed while the procedures and 30 cases stayed intact. The installation trial does not measure model selection of a skill. Verify the resulting `main` commits separately after merge.
+Comparison to the starting revision confirmed that the identifiers changed while the procedures and 30 cases stayed intact. The installation trial does not measure model selection of a skill.
 
 ## Historical results for 0.5.1
 
